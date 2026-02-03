@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #ffe6eb;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 100px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    #noBtn {
+      position: absolute;
+    }
+
+    #result {
+      display: none;
+      margin-top: 40px;
+    }
+
+    img {
+      margin-top: 20px;
+      max-width: 300px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="question">Will you be my Valentine? ❤️</h1>
+
+  <button onclick="sayYes()">Yes</button>
+  <button id="noBtn" onmouseover="moveNo()">No</button>
+
+  <div id="result">
+    <h2>Yay! I knew you loved me 😘❤️</h2>
+    <img src="C:\Users\loeto\Downloads\Us.jpeg" alt="Picture of us">
+  </div>
+
+  <script>
+    function sayYes() {
+      let sure = false;
+      while (!sure) {
+        sure = confirm("Are you sure? 🥺");
+      }
+
+      document.getElementById("question").style.display = "none";
+      document.querySelectorAll("button").forEach(btn => btn.style.display = "none");
+      document.getElementById("result").style.display = "block";
+    }
+
+    function moveNo() {
+      const noBtn = document.getElementById("noBtn");
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+  </script>
+
+</body>
+</html>
